@@ -86,7 +86,7 @@ const SUPABASE_URL = 'https://izhxzibsixhbsucfquyt.supabase.co'
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml6aHh6aWJzaXhoYnN1Y2ZxdXl0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzNzk0NTgsImV4cCI6MjEwMDk1NTQ1OH0.vnP0BhywqE0kt1zrxwq7uGeJ76EOowOHXi5CNyMGWUM'
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
 
-const SUPER_ADMIN_MASTER_CODE = "ZUKS2005";
+
 
 function showError(msg){
   const el = document.getElementById('errorMsg');
@@ -113,15 +113,7 @@ document.getElementById('codeForm').addEventListener('submit', async function(e)
     btn.disabled = true;
 
     // 1. SUPER ADMIN MASTER CODE
-    if(code === SUPER_ADMIN_MASTER_CODE){
-        localStorage.setItem('isSuper', 'true');
-        localStorage.setItem('userRole', 'Teacher');
-        localStorage.setItem('teacherCode', 'SUPERADMIN');
-        localStorage.setItem('teacherName', 'Super Admin');
-        localStorage.setItem('teacherId', '0');
-        window.location.href = 'Primary-TeacherDashboard.html';
-        return;
-    }
+    
 
     // 2. CHECK FROM primary_teachers TABLE
     const { data, error } = await db.from('primary_teachers')
@@ -146,7 +138,7 @@ document.getElementById('codeForm').addEventListener('submit', async function(e)
     localStorage.setItem('teacherId', data.id);
     if(data.class_name) localStorage.setItem('teacherClass', data.class_name);
 
-    window.location.href = 'Primary-TeacherDashboard.html';
+    window.location.href = '/Primary-TeacherDashboard.html';
 });
 </script>
 </body>
