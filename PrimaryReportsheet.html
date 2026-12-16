@@ -79,7 +79,7 @@ sup{font-size:0.6em;vertical-align:super;font-weight:bold}
 const SUPABASE_URL="https://izhxzibsixhbsucfquyt.supabase.co";
 const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml6aHh6aWJzaXhoYnN1Y2ZxdXl0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzNzk0NTgsImV4cCI6MjEwMDk1NTQ1OH0.vnP0BhywqE0kt1zrxwq7uGeJ76EOowOHXi5CNyMGWUM";
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const behaviours=["Punctuality","Attendance","Attitude to Assignments","Attitude to Class work","Respect","Honesty","Self Control","Leadership & Team Spirit","Sports","Neatness","Politeness","Cleanliness","Hardworking","Initiative"];
+const behaviours=["Punctuality","Attendance","Attitude to Assignments","Attitude to Class work","Respect","Honesty","Self Control","Leadership & Team Spirit","Sports","Neatness"];
 function getGrade(t){t=Number(t)||0; if(t>=70)return"A5"; if(t>=60)return"B4"; if(t>=50)return"C3"; if(t>=45)return"D2"; if(t>=40)return"E1"; return"F0";}
 function getHeadmasterComment(total){total=Number(total)||0; if(total>=900)return"Excellent performance keep it up."; if(total>=700)return"A very good Performance keep it up."; if(total>=600)return"Good performance put in more effort."; if(total>=500)return"Fair performance, you need to work harder."; if(total>=400)return"Poor performance, you need to work harder and catch up."; return"Very poor performance, you need to work harder and catch up.";}
 function supOrdinal(n){if(!n||isNaN(n))return"-"; n=Number(n); let suffix="th"; const m=n%100; if(m<11||m>13){const r=n%10; if(r==1)suffix="st"; else if(r==2)suffix="nd"; else if(r==3)suffix="rd";} return n+"<sup>"+suffix+"</sup>";}
