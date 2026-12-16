@@ -61,7 +61,7 @@ const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSI
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 var $=id=>document.getElementById(id);
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2500)}
-var TRAITS=["Punctuality","Attendance","Attitude to Assignments","Attitude to Class work","Respect","Honesty","Self Control","Leadership & Team Spirit","Sports","Neatness",];
+var TRAITS=["Punctuality","Attendance","Attitude to Assignments","Attitude to Class work","Respect","Honesty","Self Control","Leadership & Team Spirit","Sports","Neatness"];
 var students=[], currentMap={};
 
 async function loadDropdowns(){
