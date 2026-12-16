@@ -32,7 +32,7 @@ table{border-collapse:collapse;width:100%;table-layout:fixed}
 .marks-table thead th{background:var(--blue);color:white;text-align:center;vertical-align:middle;font-size:8pt}
 .marks-table tbody td{height:7.3mm;text-align:center;font-weight:700}
 .marks-table .subject-name{text-align:left;padding-left:1mm;font-weight:800}
-.marks-table .behaviour-name{text-align:left;padding-left:3mm;background:#f3faff;font-weight:700}
+.marks-table .behaviour-name{text-align:left;padding-left:0mm;background:#f3faff;font-weight:700}
 .marks-table .overall td{background:#dff2ff;font-weight:800;height:8mm}
 .bottom-box{border:1px solid var(--line);border-radius:3mm;background:#f2faff;padding:3mm;display:flex;flex-direction:column;gap:3mm;font-size:10pt}
 .promotion-row{display:flex;align-items:center;justify-content:center;gap:3mm;font-size:11pt;font-weight:800}
@@ -79,7 +79,7 @@ sup{font-size:0.6em;vertical-align:super;font-weight:bold}
 const SUPABASE_URL="https://izhxzibsixhbsucfquyt.supabase.co";
 const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml6aHh6aWJzaXhoYnN1Y2ZxdXl0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzNzk0NTgsImV4cCI6MjEwMDk1NTQ1OH0.vnP0BhywqE0kt1zrxwq7uGeJ76EOowOHXi5CNyMGWUM";
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const behaviours=["Punctuality","Attendance","Attitude to Assignments","Attitude to Class work","Respect","Honesty","Self Control","Leadership & Team Spirit","Sports","Neatness","Politeness","Cleanliness","Hardworking","Initiative"];
+const behaviours=["Punctuality","Attendance","Attitude to Assignments","Attitude to Class work","Respect","Honesty","Self Control","Leadership & Team Spirit","Sports","Neatness"];
 function getGrade(t){t=Number(t)||0; if(t>=70)return"A5"; if(t>=60)return"B4"; if(t>=50)return"C3"; if(t>=45)return"D2"; if(t>=40)return"E1"; return"F0";}
 function supOrdinal(n){if(!n||isNaN(n))return"-"; n=Number(n); let suffix="th"; const m=n%100; if(m<11||m>13){const r=n%10; if(r==1)suffix="st"; else if(r==2)suffix="nd"; else if(r==3)suffix="rd";} return n+"<sup>"+suffix+"</sup>";}
 let CURRENT={classId:"",termId:"",sessionId:"",signatures:{head:"",teacher:""}};
