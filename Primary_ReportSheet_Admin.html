@@ -409,5 +409,58 @@ btn.onclick=async()=>{
 })();
 </script>
 <!-- END -->
+  <style>
+@page{size:A4 portrait;margin:5mm}
+
+.sheet{width:200mm;height:286mm;min-height:0;padding:3mm;gap:2mm;overflow:hidden}
+.sheet>*{flex-shrink:0}
+
+.sheet .school-header{padding-bottom:2mm}
+.sheet .report-title{margin-top:1.5mm}
+.sheet .student-info{padding:2mm 3mm;gap:1mm 8mm}
+.sheet .field{min-height:6mm}
+.sheet .marks-table tbody td{height:6.2mm;padding:.5mm}
+.sheet .marks-table.third{font-size:7.8pt}
+.sheet .marks-table.third .behaviour-name{font-size:7.2pt}
+.sheet .marks-table.third thead th.small,
+.sheet .marks-table.third thead th.total,
+.sheet .marks-table.third thead th.grade,
+.sheet .marks-table.third thead th.percentage,
+.sheet .marks-table.third thead th.position,
+.sheet .marks-table.third thead th.rating{height:20mm}
+.sheet .bottom-box{padding:2mm;gap:1.5mm}
+.sheet .signature-upload-box{height:17mm}
+.sheet .grading{padding:1.5mm 1mm}
+
+@media print{
+  html,body{margin:0;padding:0;background:#fff}
+  .controls,.sheet .remove-sig,.sheet .signature-label{display:none!important}
+  .sheet{width:200mm;height:286mm;min-height:0;margin:0 auto;box-shadow:none;
+         break-inside:avoid;break-after:page}
+  .sheet:last-child{break-after:auto}
+}
+  </style>
+  <script>
+(function(){
+  const box=document.getElementById("reportsContainer");
+  function fitSheets(){
+    box.querySelectorAll(".sheet").forEach(s=>{
+      let z=1;
+      const set=()=>{
+        s.style.zoom=z;
+        s.style.width=(200/z)+"mm";
+        s.style.height=(286/z)+"mm";
+      };
+      set();
+      while(s.scrollHeight>s.clientHeight+1 && z>0.75){ z-=0.02; set(); }
+    });
+  }
+  let timer;
+  const later=()=>{ clearTimeout(timer); timer=setTimeout(fitSheets,200); };
+  new MutationObserver(later).observe(box,{childList:true,subtree:true,characterData:true});
+  box.addEventListener("load",later,true);   // logo and signatures
+  window.addEventListener("beforeprint",fitSheets);
+})();
+  </script>
 </body>
 </html>
